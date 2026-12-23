@@ -5,6 +5,9 @@
 *.tfstate.backup
 *.tfvars
 *.tfvars.json
+tfplan
+*.tfplan
+terraform.tfvars
 crash.log
 crash.*.log
 override.tf
