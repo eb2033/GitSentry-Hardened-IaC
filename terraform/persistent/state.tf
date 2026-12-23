@@ -1,5 +1,6 @@
 # ---- Encryption key for the state ----
 resource "aws_kms_key" "tfstate" {
+  # checkov:skip=CKV2_AWS_64: the default key policy delegates to IAM, which is where access is controlled; a hand-written policy risks locking the account out of the key
   description             = "FYP Terraform state encryption"
   enable_key_rotation     = true # AWS rotates the key material every year
   deletion_window_in_days = 7    # a deleted key waits 7 days, so mistakes can be undone
@@ -13,6 +14,10 @@ resource "aws_kms_alias" "tfstate" {
 
 # ---- The bucket ----
 resource "aws_s3_bucket" "tfstate" {
+  # checkov:skip=CKV_AWS_144: single-region student project; versioning covers recovery
+  # checkov:skip=CKV_AWS_18: access logging needs a second bucket; configuration changes are in CloudTrail, object reads are not logged (accepted)
+  # checkov:skip=CKV2_AWS_61: state files are a few kilobytes and old versions are kept for rollback
+  # checkov:skip=CKV2_AWS_62: nothing would consume bucket event notifications
   # Bucket names are global across all of AWS; adding your account ID makes it unique.
   bucket = "fyp-tfstate-${local.account_id}"
 
