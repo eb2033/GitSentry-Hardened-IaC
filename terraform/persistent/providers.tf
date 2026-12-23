@@ -1,11 +1,13 @@
 provider "aws" {
-  region = "eu-west-1"
+  region = var.region
+
+  # These tags are added to every resource, so you can spot FYP resources in the console
+  # and filter by them in Cost Explorer.
   default_tags {
     tags = {
-      Project   = "FYP"
+      Project   = "fyp"
       Stack     = "persistent"
-      Owner     = "GeorgyB"
-      ManagedBy = "Terraform"
+      ManagedBy = "terraform"
     }
   }
 }
