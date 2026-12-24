@@ -1,1 +1,5 @@
-# Gitleaks config extending the default ruleset. TODO
+# Shared by the pre-commit hook (L0) and the secret-scan job (L1).
+title = "fyp gitleaks rules"
+
+[extend]
+useDefault = true    # Gitleaks' built-in rules; no allowlist, so decoys are measured honestly
