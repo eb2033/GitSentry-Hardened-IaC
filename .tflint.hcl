@@ -1,1 +1,0 @@
-# TFLint configuration. TODO

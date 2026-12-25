@@ -1,1 +1,2 @@
-# Code owners protecting .github/workflows/ and terraform/persistent/. TODO
+/.github/workflows/ @eb2033
+/terraform/persistent/ @eb2033
