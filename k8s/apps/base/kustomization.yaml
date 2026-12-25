@@ -1,1 +1,0 @@
-# Shared base kustomization (identical in infra-baseline); references Secret by name only, never defines one. TODO
